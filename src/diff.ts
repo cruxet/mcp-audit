@@ -1,6 +1,7 @@
 import chalk from 'chalk';
 import type { Finding, Severity } from './rules/types.js';
 import { SEVERITY_ORDER } from './rules/types.js';
+import { toolVersion } from './version.js';
 
 /**
  * Minimal shape of a JSON scan report. We only depend on `findings`; other
@@ -259,7 +260,7 @@ export function renderDiffJson(diff: DiffResult): string {
   const payload = {
     tool: 'mcp-audit',
     mode: 'diff',
-    version: process.env.MCP_AUDIT_VERSION ?? '0.2.1',
+    version: toolVersion(),
     generatedAt: new Date().toISOString(),
     summary: {
       baselineTotal: diff.baselineTotal,

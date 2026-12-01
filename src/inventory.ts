@@ -9,6 +9,7 @@ import {
   type MCPServerConfig,
   type TransportKind,
 } from './scanner/types.js';
+import { toolVersion } from './version.js';
 
 export interface InventoryEntry {
   serverName: string;
@@ -250,5 +251,5 @@ export function renderInventoryJson(inv: Inventory): string {
 }
 
 function getVersion(): string {
-  return process.env.MCP_AUDIT_VERSION ?? '0.2.1';
+  return toolVersion();
 }

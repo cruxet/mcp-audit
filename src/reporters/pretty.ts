@@ -3,6 +3,7 @@ import type { Reporter } from './types.js';
 import type { ScanResult } from '../scanner/index.js';
 import type { Finding, Severity } from '../rules/types.js';
 import { SEVERITY_ORDER } from '../rules/types.js';
+import { toolVersion } from '../version.js';
 
 const SEV_ICON: Record<Severity, string> = {
   critical: '⛔',
@@ -157,5 +158,5 @@ function indent(text: string, spaces: number): string {
 }
 
 function getVersion(): string {
-  return process.env.MCP_AUDIT_VERSION ?? '0.2.1';
+  return toolVersion();
 }
