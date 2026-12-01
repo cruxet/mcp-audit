@@ -14,9 +14,9 @@ import {
   renderDiffMarkdown,
   type ScanReportLike,
 } from './diff.js';
+import { toolVersion } from './version.js';
 
-const VERSION = '0.2.1';
-process.env.MCP_AUDIT_VERSION = VERSION;
+const VERSION = toolVersion();
 
 interface ScanCliOptions {
   config?: string[];

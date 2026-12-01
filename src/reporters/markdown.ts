@@ -1,6 +1,7 @@
 import type { Reporter } from './types.js';
 import type { ScanResult } from '../scanner/index.js';
 import type { Finding, Severity } from '../rules/types.js';
+import { toolVersion } from '../version.js';
 
 const SEV_ORDER: Severity[] = ['critical', 'high', 'medium', 'low', 'info'];
 const SEV_LABEL: Record<Severity, string> = {
@@ -19,7 +20,7 @@ export const markdownReporter: Reporter = {
     out.push('# MCP Audit Report');
     out.push('');
     out.push(`- **Generated:** ${new Date().toISOString()}`);
-    out.push(`- **Tool:** mcp-audit v${process.env.MCP_AUDIT_VERSION ?? '0.2.1'}`);
+    out.push(`- **Tool:** mcp-audit v${toolVersion()}`);
     out.push(`- **Configs scanned:** ${result.configs.length}`);
     out.push(`- **Findings:** ${result.findings.length}`);
     out.push('');

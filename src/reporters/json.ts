@@ -1,5 +1,6 @@
 import type { Reporter } from './types.js';
 import type { ScanResult } from '../scanner/index.js';
+import { toolVersion } from '../version.js';
 
 export const jsonReporter: Reporter = {
   format: 'json',
@@ -16,7 +17,7 @@ export const jsonReporter: Reporter = {
 
     const payload = {
       tool: 'mcp-audit',
-      version: process.env.MCP_AUDIT_VERSION ?? '0.2.1',
+      version: toolVersion(),
       scannedAt: new Date().toISOString(),
       configs: result.configs.map((c) => ({
         path: c.path,

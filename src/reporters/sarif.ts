@@ -2,6 +2,7 @@ import type { Reporter } from './types.js';
 import type { ScanResult } from '../scanner/index.js';
 import type { Severity } from '../rules/types.js';
 import { allRules } from '../rules/index.js';
+import { toolVersion } from '../version.js';
 
 const SEV_TO_SARIF: Record<Severity, 'error' | 'warning' | 'note'> = {
   critical: 'error',
@@ -79,7 +80,7 @@ export const sarifReporter: Reporter = {
           tool: {
             driver: {
               name: 'mcp-audit',
-              version: process.env.MCP_AUDIT_VERSION ?? '0.2.1',
+              version: toolVersion(),
               informationUri: 'https://github.com/cruxet/mcp-audit',
               rules,
             },
