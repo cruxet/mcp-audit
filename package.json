@@ -1,6 +1,6 @@
 {
   "name": "@cruxet/mcp-audit",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "Local, zero-setup security linter for your MCP client configs. Catches command injection, hardcoded secrets, insecure transports, and known CVEs across Cursor, Claude, Windsurf, VSCode, Continue, Codex, and Zed. No account, no API calls, no data leaves your machine.",
   "homepage": "https://github.com/cruxet/mcp-audit",
   "bugs": {
@@ -56,7 +56,7 @@
     "prepublishOnly": "npm run build"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=20"
   },
   "dependencies": {
     "chalk": "^5.3.0",
@@ -67,8 +67,8 @@
   },
   "devDependencies": {
     "@types/node": "^20.19.41",
-    "tsx": "^4.22.1",
+    "tsx": "^4.23.15",
     "typescript": "^5.4.0",
-    "vitest": "^1.6.0"
+    "vitest": "^4.1.12"
   }
 }
