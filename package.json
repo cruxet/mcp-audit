@@ -66,8 +66,8 @@
     "smol-toml": "^1.7.1"
   },
   "devDependencies": {
-    "@types/node": "^20.19.41",
-    "tsx": "^4.23.15",
+    "@types/node": "^20.19.43",
+    "tsx": "^4.23.16",
     "typescript": "^5.4.0",
     "vitest": "^4.1.12"
   }
